@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worth the Effort | Dating Profile</title>
+    <style>
+        /* ===== FONT IMPORTS ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        /* ===== CSS VARIABLES - Valentine Color Palette ===== */
+        :root {
+            --deep-red: #C41E3A;
+            --blush-pink: #FFB6C1;
+            --soft-pink: #FFF0F5;
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --gray: #666;
+            --light-gray: #f5f5f5;
+        }
+        
+        /* ===== GLOBAL RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* ===== FLOATING HEARTS BACKGROUND ANIMATION ===== */
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--blush-pink);
+            opacity: 0.15;
+            animation: floatHeart 15s infinite ease-in-out;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Stagger heart animations */
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 25%; animation-delay: 3s; font-size: 15px; }
+        .heart:nth-child(3) { left: 40%; animation-delay: 6s; }
+        .heart:nth-child(4) { left: 55%; animation-delay: 2s; font-size: 25px; }
+        .heart:nth-child(5) { left: 70%; animation-delay: 8s; }
+        .heart:nth-child(6) { left: 85%; animation-delay: 5s; font-size: 18px; }
+        
+        /* ===== CONTAINER & SECTION STYLES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Stagger section animations */
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+        section:nth-child(4) { animation-delay: 0.4s; }
+        section:nth-child(5) { animation-delay: 0.5s; }
+        section:nth-child(6) { animation-delay: 0.6s; }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--white) 100%);
+            position: relative;
+        }
+        
+        .hero-content .name {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--gray);
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--deep-red);
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .hero-content .tagline {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+        
+        .hero-divider {
+            width: 80px;
+            height: 3px;
+            background: var(--deep-red);
+            margin: 30px auto;
+        }
+        
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--deep-red);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* ===== ABOUT ME SECTION ===== */
+        .about {
+            background-color: var(--white);
+        }
+        
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .trait-card {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .trait-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--blush-pink);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.1);
+        }
+        
+        .trait-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .trait-card h3 {
+            color: var(--deep-red);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .trait-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* ===== LOOKING FOR SECTION ===== */
+        .looking-for {
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--white) 100%);
+        }
+        
+        .qualities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .quality-item {
+            background: var(--white);
+            padding: 25px 30px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .quality-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.15);
+        }
+        
+        .quality-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .quality-item h3 {
+            color: var(--deep-red);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .quality-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== FUN FACTS SECTION ===== */
+        .fun-facts {
+            background-color: var(--black);
+            color: var(--white);
+        }
+        
+        .fun-facts .section-header h2 {
+            color: var(--blush-pink);
+        }
+        
+        .fun-facts .section-header p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .facts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .fact-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--deep-red);
+            transition: all 0.3s ease;
+        }
+        
+        .fact-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(10px);
+        }
+        
+        .fact-item p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* ===== GREEN FLAGS SECTION ===== */
+        .green-flags {
+            background-color: var(--white);
+        }
+        
+        .flags-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+        
+        .flag-card {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .flag-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--deep-red), var(--blush-pink));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .flag-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .flag-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.1);
+        }
+        
+        .flag-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .flag-card h3 {
+            color: var(--deep-red);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .flag-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* ===== SWIPE RIGHT SECTION ===== */
+        .swipe-section {
+            background: linear-gradient(135deg, var(--deep-red) 0%, #8B1428 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .swipe-section .section-header h2 {
+            color: var(--white);
+        }
+        
+        .swipe-section .section-header p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .comparison-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+        
+        .comparison-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .comparison-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--blush-pink);
+        }
+        
+        .comparison-list {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .comparison-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .comparison-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .check-icon {
+            color: #4CAF50;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .x-icon {
+            color: #ff4757;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        /* ===== CTA BUTTON ===== */
+        .cta-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 18px 50px;
+            background: var(--white);
+            color: var(--deep-red);
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--blush-pink);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        footer p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .traits-grid,
+            .flags-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* ===== SMOOTH SCROLL BEHAVIOR ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== FLOATING HEARTS BACKGROUND ===== -->
+    <div class="hearts-background">
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+        <div class="heart">❤️</div>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="name">ANKIT KUMAR</p>
+                <h1>Single. Focused. Worth the Effort.</h1>
+                <div class="hero-divider"></div>
+                <p class="tagline">
+                    Not looking for perfect. Looking for real. Someone who understands that the best relationships are built on loyalty, growth, and genuine connection. I bring the same energy I expect—confident, caring, and ready for something meaningful.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ME SECTION ===== -->
+    <section class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <p>The foundation of who I am</p>
+            </div>
+            <div class="traits-grid">
+                <div class="trait-card">
+                    <div class="trait-icon">🎯</div>
+                    <h3>Ambitious</h3>
+                    <p>Always working toward something bigger. I have goals and the discipline to achieve them.</p>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-icon">💪</div>
+                    <h3>Gym Lover</h3>
+                    <p>The gym is my therapy. Physical strength mirrors mental strength—I value both.</p>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-icon">🤝</div>
+                    <h3>Loyal</h3>
+                    <p>Once I'm in, I'm all in. Loyalty isn't just a word—it's how I operate in every relationship.</p>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-icon">🧠</div>
+                    <h3>Emotionally Mature</h3>
+                    <p>I communicate openly, handle conflict with respect, and understand that growth happens together.</p>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-icon">🔥</div>
+                    <h3>Calm But Passionate</h3>
+                    <p>I keep my cool in chaos, but when it comes to the people and things I care about, I'm fully invested.</p>
+                </div>
+                <div class="trait-card">
+                    <div class="trait-icon">⚡</div>
+                    <h3>Good Energy</h3>
+                    <p>Life's too short for drama. I bring positive vibes, consistency, and someone you can count on.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LOOKING FOR SECTION ===== -->
+    <section class="looking-for">
+        <div class="container">
+            <div class="section-header">
+                <h2>What I'm Looking For</h2>
+                <p>The qualities that matter most</p>
+            </div>
+            <div class="qualities-list">
+                <div class="quality-item">
+                    <div class="quality-icon">💫</div>
+                    <div>
+                        <h3>Genuine Connection</h3>
+                        <p>Someone real. No games, no pretending—just authentic vibes.</p>
+                    </div>
+                </div>
+                <div class="quality-item">
+                    <div class="quality-icon">🤍</div>
+                    <div>
+                        <h3>Loyalty</h3>
+                        <p>I value trust above everything. Looking for someone who feels the same.</p>
+                    </div>
+                </div>
+                <div class="quality-item">
+                    <div class="quality-icon">📈</div>
+                    <div>
+                        <h3>Growth Mindset</h3>
+                        <p>Someone who wants to evolve, learn, and become better together.</p>
+                    </div>
+                </div>
+                <div class="quality-item">
+                    <div class="quality-icon">✨</div>
+                    <div>
+                        <h3>Good Energy</h3>
+                        <p>Positive, supportive, and someone who lifts me up as much as I lift them.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FUN FACTS SECTION ===== -->
+    <section class="fun-facts">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fun Facts</h2>
+                <p>A few things that make me, me</p>
+            </div>
+            <div class="facts-container">
+                <div class="fact-item">
+                    <p>💪 The gym is my therapy—iron doesn't judge, it just makes you stronger.</p>
+                </div>
+                <div class="fact-item">
+                    <p>🌙 Late night deep talks > small talk. Let's skip the surface stuff and get real.</p>
+                </div>
+                <div class="fact-item">
+                    <p>🏆 Competitive in everything—but I'll still celebrate your wins like they're mine.</p>
+                </div>
+                <div class="fact-item">
+                    <p>🎯 I plan my goals like I plan my workouts—specific, intentional, and with results in mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GREEN FLAGS SECTION ===== -->
+    <section class="green-flags">
+        <div class="container">
+            <div class="section-header">
+                <h2>Green Flags About Me</h2>
+                <p>What you can actually expect</p>
+            </div>
+            <div class="flags-grid">
+                <div class="flag-card">
+                    <span class="flag-emoji">🗣️</span>
+                    <h3>Good Communicator</h3>
+                    <p>I'll tell you what's on my mind. No guessing games, just honest conversation.</p>
+                </div>
+                <div class="flag-card">
+                    <span class="flag-emoji">🤲</span>
+                    <h3>Supportive</h3>
+                    <p>Your goals are my goals. I'm your biggest cheerleader, always.</p>
+                </div>
+                <div class="flag-card">
+                    <span class="flag-emoji">🛡️</span>
+                    <h3>Protective But Respectful</h3>
+                    <p>I'll have your back in every situation, but I respect your independence.</p>
+                </div>
+                <div class="flag-card">
+                    <span class="flag-emoji">🚀</span>
+                    <h3>Ambitious</h3>
+                    <p>I have big dreams and I'm actively working toward them every day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SHOULD YOU SWIPE RIGHT SECTION ===== -->
+    <section class="swipe-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Should You Swipe Right?</h2>
+                <p>Let's see if we're aligned</p>
+            </div>
+            <div class="comparison-container">
+                <div class="comparison-card">
+                    <h3>Swipe Right If...</h3>
+                    <ul class="comparison-list">
+                        <li><span class="check-icon">✓</span> You value loyalty and real connection</li>
+                        <li><span class="check-icon">✓</span> You're emotionally mature and communicate well</li>
+                        <li><span class="check-icon">✓</span> You're ambitious and goal-oriented</li>
+                        <li><span class="check-icon">✓</span> You appreciate deep talks over small talk</li>
+                        <li><span class="check-icon">✓</span> You want someone who matches your energy</li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <h3>Swipe Left If...</h3>
+                    <ul class="comparison-list">
+                        <li><span class="x-icon">✗</span> You're playing games or not serious</li>
+                        <li><span class="x-icon">✗</span> You're looking for something casual</li>
+                        <li><span class="x-icon">✗</span> Drama and chaos are your thing</li>
+                        <li><span class="x-icon">✗</span> You don't communicate openly</li>
+                        <li><span class="x-icon">✗</span> You're not ready for something real</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="cta-button" onclick="handleCTA()">
+                <span>Let's See Where This Goes 💫</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>Made with effort, because you're worth it ❤️</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT FOR INTERACTIONS ===== -->
+    <script>
+        // ===== SMOOTH SCROLL FOR NAVIGATION =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== CTA BUTTON INTERACTION =====
+        function handleCTA() {
+            // Create a heart burst animation
+            const button = event.target.closest('.cta-button');
+            const rect = button.getBoundingClientRect();
+            
+            for (let i = 0; i < 15; i++) {
+                createFloatingHeart(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            }
+            
+            // Show confirmation message
+            setTimeout(() => {
+                alert("Great choice! 💕 In a real implementation, this would connect to your contact form or messaging system.");
+            }, 300);
+        }
+
+        // ===== CREATE FLOATING HEART ANIMATION =====
+        function createFloatingHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            heart.style.transition = 'all 1.5s ease-out';
+            document.body.appendChild(heart);
+            
+            // Random direction
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 100 + Math.random() * 100;
+            const newX = x + Math.cos(angle) * distance;
+            const newY = y + Math.sin(angle) * distance;
+            
+            setTimeout(() => {
+                heart.style.left = newX + 'px';
+                heart.style.top = newY + 'px';
+                heart.style.opacity = '0';
+                heart.style.transform = 'scale(2)';
+            }, 10);
+            
+            setTimeout(() => {
+                document.body.removeChild(heart);
+            }, 1600);
+        }
+
+        // ===== SCROLL REVEAL ANIMATIONS =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for scroll animations
+        document.querySelectorAll('.trait-card, .quality-item, .fact-item, .flag-card, .comparison-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== PARALLAX EFFECT FOR HERO SECTION =====
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / 600);
+            }
+        });
+    </script>
+</body>
+</html>
